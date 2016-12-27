@@ -133,7 +133,7 @@ HTTP handlers are provided to set the current clock style as well as
 render the current time as GIF, to be displayed in the web interface.
 
 Style | 1 | 2 | 3 | 4 | 5
------ | - | - | - | - | - 
+----- | --- | --- | --- | --- | --- 
  | ![image](img/clock-1-preview.gif) | ![image](img/clock-2-preview.gif) | ![image](img/clock-3-preview.gif) | ![image](img/clock-4-preview.gif) | ![image](img/clock-5-preview.gif)
 
 ## [gallery.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/gallery.lisp)
