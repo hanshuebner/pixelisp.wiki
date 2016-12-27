@@ -1,1 +1,3 @@
-Welcome to the game-frame wiki!
+# Welcome to the game-frame wiki!
+
+* [Installation instructions](Installation)
