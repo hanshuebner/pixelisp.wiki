@@ -28,7 +28,7 @@ The Game Frame comes with a remote control which is used by the
 original controller provide access to an on-screen menu for
 configuration.  A standard IR receiver is built into the frame, and
 it can be directly attached to any GPIO port of the Raspberry Pi.  The
-[lirc](http://www.lirc.org/) package can then be read to decode the IR
+[lirc](http://www.lirc.org/) package can then be used to decode the IR
 signals and make them available to applications.
 
 ## Clock
