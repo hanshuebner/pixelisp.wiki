@@ -44,6 +44,14 @@ and restores them when the system is started.  Flushing is performed
 at regular intervals (5 seconds) and done only when some configuration
 variable has changed since the last snapshot was written.
 
+## [marquee.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/marquee.lisp)
+
+Text rendering to the Game Frame display is performed using a font
+atlas image which contains the pre-rendered images for all characters.
+A map from character to x offset and width in the font atlas image is
+used to describe the part of the atlas that constitutes a certain
+character.
+
 ## [display.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/display.lisp)
 
 The display handling code converts GIF images to the frame buffer
@@ -68,11 +76,6 @@ The LEDs are connected like this:
 
 Therefore, the `DISPLAY:IMAGE-TO-LEDS` function needs to treat even
 and odd rows differently.
-
-Animated GIFs are played back with adjustable frame rates.  The factor
-by which the original frame rate is increased or reduced is determined
-by the `DISPLAY:CHILL-FACTOR` configuration variable, which can be
-adjusted through the web interface.
 
 After a frame was sent to the SPI device for display on the game
 frame, it is also published using the
@@ -145,6 +148,11 @@ defined, all available animations are displayed in random order.
 
 Each animation is shown for 15 seconds.
 
+Animations are played back with adjustable frame rates.  The factor by
+which the original frame rate is increased or reduced is determined by
+the `GALLERY:CHILL-FACTOR` configuration variable, which can be
+adjusted through the web interface.
+
 ## [controller.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/controller.lisp)
 
 The controller is responsible for alternating between the clock and
@@ -160,6 +168,22 @@ The `:REMOTE-CONTROL` agent connects to the lircd server that performs
 the reading of the IR remote control.  All keys that are pressed on
 the remote control toggle the Game Frame power between on and off.
 
+## [sse.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/sse.lisp)
+
+Live updates of the web interface from the Pixelisp server are sent
+using
+[Server Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).
+
+## [web-frame.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/web-frame.lisp)
+
+The Game Frame display is mirrored to the home page of to the web
+interface using SSE as the communications mechanism.  Frames that are
+displayed on the LED matrix are also sent to all connected web
+clients.
+[JavaScript code](https://github.com/hanshuebner/pixelisp/blob/master/html/js/home.js#L7)
+is used to decode the LED framebuffer format and update the CSS colors
+of the mirror display.
+
 ## [handlers.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/handlers.lisp)
 
 The `:HANDLERS` package implements the web interface of Pixelisp.  The
@@ -169,15 +193,6 @@ client side uses [Bootstrap](http://getbootstrap.com/css/) and
 * [Bootstrap Slider](http://seiyria.com/bootstrap-slider/)
 * [Bootbox](http://bootboxjs.com/) modal dialogs
 * [jquery.idle](https://github.com/kidh0/jquery.idle) user inactivity detection
-
-Live updates of the web interface from the Pixelisp server are sent
-using
-[Server Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).
-In particular, SSE are used to mirror the Game Frame display to the
-web interface.
-[JavaScript code](https://github.com/hanshuebner/pixelisp/blob/master/html/js/home.js#L7)
-is used to decode the LED framebuffer format and update the CSS colors
-of the mirror display.
 
 A trivial macro named `DEFINE-MAIN-PAGE` is used to automatically
 build the web interface menu from the list of defined "Main" pages.
