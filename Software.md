@@ -10,6 +10,13 @@ without the hardware side of things, of course.
 This section documents the modules that consititute Pixelisp,
 describing each source file.
 
+## [color.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/color.lisp)
+
+Colors may be specified to the text rendering system used by the
+marquee module using CSS color names or hex RGB values.  This file
+contains the `COLOR:PARSE` function that returns a raw color value to
+be used by `SKIPPY` from a provided color name or RGB value.
+
 ## [events.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/events.lisp)
 
 Through a simple, synchronous publish/subscribe mechanism, components
@@ -167,6 +174,15 @@ seconds of clock display, which cannot yet be changed or configured.
 The `:REMOTE-CONTROL` agent connects to the lircd server that performs
 the reading of the IR remote control.  All keys that are pressed on
 the remote control toggle the Game Frame power between on and off.
+
+## [alerter.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/alerter.lisp)
+
+The alerter displays scrolling text messages using the `MARQUEE`
+module.  It pauses the currently running application to display the
+message, then resumes it.  Alerts are sent through http using the
+`/alert/set` endpoint.  They can either auto-terminate after the
+message has been displayed one or more times, or they can be canceled
+using the `/alert/cancel` endpoint.
 
 ## [sse.lisp](https://github.com/hanshuebner/pixelisp/blob/master/src/sse.lisp)
 
